@@ -35,6 +35,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900/20 to-slate-900 p-8">
+      <div className="demo-notice" role="status" aria-live="polite"><strong>Local demo · synthetic data.</strong> Sample learner records and lesson previews; no trained adaptive model or school data. <button type="button" onClick={() => setIsAdapting(v => !v)} aria-pressed={!isAdapting}>{isAdapting ? 'Pause simulation' : 'Resume simulation'}</button></div>
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -95,7 +96,7 @@ function App() {
                     <Zap className="w-4 h-4 text-teal-400" />
                     <span className="text-sm">AI Adapting</span>
                   </div>
-                  <span className={isAdapting ? 'text-green-400' : 'text-gray-400'} text-sm>
+                  <span className={(isAdapting ? 'text-green-400' : 'text-gray-400') + ' text-sm'}>
                     {isAdapting ? 'Active' : 'Paused'}
                   </span>
                 </div>
@@ -176,7 +177,8 @@ function App() {
                     <motion.button
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
-                      className="w-full py-2 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-xl font-semibold hover:from-blue-600 hover:to-cyan-600 transition-all"
+                      onClick={() => window.alert('Demo lesson preview: practice one sample problem and review the explanation. No AI lesson was generated.')}
+                    className="w-full py-2 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-xl font-semibold hover:from-blue-600 hover:to-cyan-600 transition-all"
                     >
                       Generate Lesson
                     </motion.button>

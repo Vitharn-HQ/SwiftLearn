@@ -7,10 +7,17 @@ from datetime import datetime
 
 app = FastAPI(title="SwiftLearn API", version="1.0.0")
 
+@app.middleware("http")
+async def mark_demo(request, call_next):
+    response = await call_next(request)
+    response.headers["X-Vitharn-Demo"] = "synthetic"
+    return response
+
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173", "http://127.0.0.1:4173", "http://localhost:4173"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -40,7 +47,7 @@ class Recommendation(BaseModel):
 
 @app.get("/")
 async def root():
-    return {"message": "SwiftLearn API - Adaptive Curriculum Generator", "version": "1.0.0"}
+    return {"message": "SwiftLearn API - Adaptive Curriculum Generator (synthetic demo)", "version": "1.0.0"}
 
 @app.get("/health")
 async def health():
@@ -66,12 +73,13 @@ async def get_student(student_id: int):
 
 @app.post("/api/lessons/generate", response_model=Lesson)
 async def generate_lesson(request: dict):
+    await get_student(request.get('student_id', 0))
     return Lesson(
         id=random.randint(1000, 9999),
         student_id=request.get("student_id", 0),
         subject=request.get("subject", "Math"),
         difficulty=request.get("difficulty", "medium"),
-        content="Adaptive lesson content generated based on student performance",
+        content="Illustrative lesson placeholder; no AI generation",
         generated_at=datetime.now().isoformat()
     )
 
@@ -96,8 +104,12 @@ async def get_analytics():
 
 @app.post("/api/students/{student_id}/progress")
 async def update_progress(student_id: int, data: dict):
+    await get_student(student_id)
+    value = data.get("progress")
+    if not isinstance(value, (int, float)) or isinstance(value, bool) or not 0 <= value <= 100:
+        raise HTTPException(status_code=422, detail="Sample progress must be 0–100")
     return {
-        "message": "Progress updated",
+        "message": "Demo progress acknowledgement; not persisted",
         "student_id": student_id,
         "new_progress": data.get("progress", 0),
         "timestamp": datetime.now().isoformat()
@@ -105,4 +117,4 @@ async def update_progress(student_id: int, data: dict):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="127.0.0.1", port=8000)

@@ -1,3 +1,5 @@
+> **Labs audit status: demonstration only.** Sample learner records and lesson previews; no trained adaptive model or school data. Backend-free frontend simulation; separate FastAPI sample API is not wired to browser. See [audit and run instructions](docs/LABS_AUDIT.md) for tested capabilities and limitations. Historical feature descriptions below are design ambitions, not validated product claims.
+
 # SwiftLearn 📚
 
 ![React](https://img.shields.io/badge/React-18.2.0-61DAFB?style=flat-square&logo=react)

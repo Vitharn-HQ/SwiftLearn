@@ -1,3 +1,5 @@
+> **Audit note:** This is a concept/prototype description; the current implementation uses synthetic/local demonstration data. Sample learner records and lesson previews; no trained adaptive model or school data. See [LABS_AUDIT.md](LABS_AUDIT.md) for verified scope.
+
 # SwiftLearn - Adaptive Curriculum Generator for School Systems
 
 ## Overview
